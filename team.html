@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="style.css" href="">
+    <title>First Team | Atletico Madrid</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #c8102e;
+        }
+
+        .logo span {
+            color: #172b55;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222;
+            margin-left: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #c8102e;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 430px;
+            background:
+                linear-gradient(rgba(8,17,38,0.65), rgba(8,17,38,0.85)),
+                url("https://images.unsplash.com/photo-1522778119026-d647f0596c20")
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero small {
+            color: #ff5268;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #eee;
+            font-size: 17px;
+        }
+
+        /* INTRO */
+        .intro {
+            text-align: center;
+            padding: 60px 8% 35px;
+        }
+
+        .intro small {
+            color: #c8102e;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .intro h2 {
+            color: #172b55;
+            font-size: 35px;
+            margin: 10px 0;
+        }
+
+        .intro p {
+            max-width: 700px;
+            margin: auto;
+            color: #666;
+        }
+
+        /* SQUAD STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 30px 8%;
+        }
+
+        .stat {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 7px;
+            border-bottom: 4px solid #c8102e;
+        }
+
+        .stat h2 {
+            color: #c8102e;
+            font-size: 35px;
+        }
+
+        .stat p {
+            color: #555;
+            font-weight: bold;
+        }
+
+        /* TEAM SECTION */
+        .team-section {
+            padding: 55px 7%;
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+        }
+
+        .section-heading small {
+            color: #c8102e;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: #172b55;
+            font-size: 34px;
+            margin-top: 5px;
+        }
+
+        /* FILTER BUTTONS */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filters button {
+            padding: 11px 22px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #172b55;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filters button:hover,
+        .filters button.active {
+            background: #c8102e;
+            color: white;
+            border-color: #c8102e;
+        }
+
+        /* PLAYER GRID */
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .player-card {
+            background: white;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .player-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .player-photo {
+            height: 245px;
+            background: linear-gradient(140deg, #172b55, #c8102e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: bottom;
+        }
+
+        .player-photo .shirt-number {
+            font-size: 90px;
+            color: rgba(255,255,255,0.8);
+            font-weight: bold;
+        }
+
+        .player-info {
+            padding: 17px;
+            border-top: 3px solid #c8102e;
+        }
+
+        .player-info small {
+            color: #c8102e;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .player-info h3 {
+            color: #172b55;
+            font-size: 19px;
+            margin: 5px 0;
+        }
+
+        .player-info p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .player-number {
+            display: inline-block;
+            margin-top: 12px;
+            background: #172b55;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        /* COACH */
+        .coach-section {
+            background: #101c35;
+            padding: 65px 8%;
+            color: white;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .coach-photo {
+            height: 300px;
+            background:
+                linear-gradient(rgba(16,28,53,0.2), rgba(16,28,53,0.4)),
+                url("https://images.unsplash.com/photo-1522778119026-d647f0596c20")
+                center/cover;
+            border-radius: 8px;
+        }
+
+        .coach-section small {
+            color: #ff5268;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .coach-section h2 {
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .coach-section p {
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* QUOTE */
+        .quote {
+            background: #c8102e;
+            color: white;
+            text-align: center;
+            padding: 60px 10%;
+        }
+
+        .quote h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .quote p {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #101c35;
+            color: white;
+            padding: 45px 8% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 30px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        footer a:hover {
+            color: #ff5268;
+        }
+
+        .copyright {
+            border-top: 1px solid #34415b;
+            padding-top: 18px;
+            text-align: center;
+            color: #aaa;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .player-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                gap: 15px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 10px 5px 0;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .player-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .player-photo {
+                height: 190px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .coach-section {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .player-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">ATLETICO <span>MADRID</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+          
+            <a href="news.html">News</a>
+            <a href="team.html" class="active">Team</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <small>MEET THE PLAYERS</small>
+
+            <h1>Our First Team</h1>
+
+            <p>
+                Meet the players representing Atletico Madrid.
+                From experienced leaders to exciting attacking
+                talents, every player has a role in the team's
+                journey.
+            </p>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro">
+        <small>THE SQUAD</small>
+
+        <h2>Meet The Red And White</h2>
+
+        <p>
+            The Atletico Madrid first team brings together
+            players from different countries and backgrounds.
+            Together, they compete with ambition, teamwork
+            and determination.
+        </p>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+
+        <div class="stat">
+            <h2>3</h2>
+            <p>Goalkeepers</p>
+        </div>
+
+        <div class="stat">
+            <h2>6</h2>
+            <p>Defenders</p>
+        </div>
+
+        <div class="stat">
+            <h2>15</h2>
+            <p>Midfielders & Forwards</p>
+        </div>
+
+    </section>
+
+    <!-- PLAYERS -->
+    <section class="team-section">
+
+        <div class="section-heading">
+            <small>2026 / 2027 SEASON</small>
+            <h2>First Team Players</h2>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters">
+
+            <button class="active" onclick="filterPlayers('all', this)">
+                All Players
+            </button>
+
+            <button onclick="filterPlayers('goalkeeper', this)">
+                Goalkeepers
+            </button>
+
+            <button onclick="filterPlayers('defender', this)">
+                Defenders
+            </button>
+
+            <button onclick="filterPlayers('midfielder', this)">
+                Midfielders
+            </button>
+
+            <button onclick="filterPlayers('forward', this)">
+                Forwards
+            </button>
+
+        </div>
+
+        <!-- PLAYER CARDS -->
+        <div class="player-grid" id="playerGrid">
+
+            <!-- GOALKEEPERS -->
+
+            <div class="player-card" data-position="goalkeeper">
+                <div class="player-photo">
+                    <img src="https://img-estaticos.atleticodemadrid.com/system/fotos/19611/destacado_300x300/oblak-ficha.png?1787056399="
+                         alt="Jan Oblak">
+                </div>
+                <div class="player-info">
+                    <small>GOALKEEPER</small>
+                    <h3>Jan Oblak</h3>
+                    <p>Slovenian</p>
+                    <span class="player-number">#13</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="goalkeeper">
+                <div class="player-photo">
+                    <div class="shirt-number">1</div>
+                </div>
+                <div class="player-info">
+                    <small>GOALKEEPER</small>
+                    <h3>Juan Musso</h3>
+                    <p>Argentinian</p>
+                    <span class="player-number">#1</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="goalkeeper">
+                <div class="player-photo">
+                    <div class="shirt-number">25</div>
+                </div>
+                <div class="player-info">
+                    <small>GOALKEEPER</small>
+                    <h3>Salvi Esquivel</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#25</span>
+                </div>
+            </div>
+
+            <!-- DEFENDERS -->
+
+            <div class="player-card" data-position="defender">
+                <div class="player-photo">
+                    <div class="shirt-number">17</div>
+                </div>
+                <div class="player-info">
+                    <small>DEFENDER</small>
+                    <h3>Dávid Hancko</h3>
+                    <p>Slovakian</p>
+                    <span class="player-number">#17</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="defender">
+                <div class="player-photo">
+                    <div class="shirt-number">18</div>
+                </div>
+                <div class="player-info">
+                    <small>DEFENDER</small>
+                    <h3>Marc Pubill</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#18</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="defender">
+                <div class="player-photo">
+                    <div class="shirt-number">21</div>
+                </div>
+                <div class="player-info">
+                    <small>DEFENDER</small>
+                    <h3>Cristian Romero</h3>
+                    <p>Argentinian</p>
+                    <span class="player-number">#21</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="defender">
+                <div class="player-photo">
+                    <div class="shirt-number">22</div>
+                </div>
+                <div class="player-info">
+                    <small>DEFENDER</small>
+                    <h3>Alejandro Grimaldo</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#22</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="defender">
+                <div class="player-photo">
+                    <div class="shirt-number">24</div>
+                </div>
+                <div class="player-info">
+                    <small>DEFENDER</small>
+                    <h3>Robin Le Normand</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#24</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="defender">
+                <div class="player-photo">
+                    <div class="shirt-number">30</div>
+                </div>
+                <div class="player-info">
+                    <small>DEFENDER</small>
+                    <h3>Dani Martínez</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#30</span>
+                </div>
+            </div>
+
+            <!-- MIDFIELDERS -->
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">3</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Obed Vargas</h3>
+                    <p>Mexican</p>
+                    <span class="player-number">#3</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">4</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Rodrigo Mendoza</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#4</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">5</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Johnny Cardoso</h3>
+                    <p>American</p>
+                    <span class="player-number">#5</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <img src="https://img-estaticos.atleticodemadrid.com/system/fotos/19610/destacado_300x300/koke-ficha.png?1787056403="
+                         alt="Koke">
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Koke</h3>
+                    <p>Spanish · Captain</p>
+                    <span class="player-number">#6</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">7</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Kang-in Lee</h3>
+                    <p>South Korean</p>
+                    <span class="player-number">#7</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">8</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Pablo Barrios</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#8</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">10</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Álex Baena</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#10</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">14</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Marcos Llorente</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#14</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">16</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Arnau Ortiz</h3>
+                    <p>Spanish</p>
+                    <span class="player-number">#16</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="midfielder">
+                <div class="player-photo">
+                    <div class="shirt-number">23</div>
+                </div>
+                <div class="player-info">
+                    <small>MIDFIELDER</small>
+                    <h3>Morten Hjulmand</h3>
+                    <p>Danish</p>
+                    <span class="player-number">#23</span>
+                </div>
+            </div>
+
+            <!-- FORWARDS -->
+
+            <div class="player-card" data-position="forward">
+                <div class="player-photo">
+                    <div class="shirt-number">9</div>
+                </div>
+                <div class="player-info">
+                    <small>FORWARD</small>
+                    <h3>Alexander Sørloth</h3>
+                    <p>Norwegian</p>
+                    <span class="player-number">#9</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="forward">
+                <div class="player-photo">
+                    <img src="https://img-estaticos.atleticodemadrid.com/system/fotos/19634/destacado_300x300/lookman-ficha.png?1787050514="
+                         alt="Ademola Lookman">
+                </div>
+                <div class="player-info">
+                    <small>FORWARD</small>
+                    <h3>Ademola Lookman</h3>
+                    <p>Nigerian</p>
+                    <span class="player-number">#11</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="forward">
+                <div class="player-photo">
+                    <div class="shirt-number">15</div>
+                </div>
+                <div class="player-info">
+                    <small>FORWARD</small>
+                    <h3>Jonathan David</h3>
+                    <p>Canadian</p>
+                    <span class="player-number">#15</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="forward">
+                <div class="player-photo">
+                    <div class="shirt-number">20</div>
+                </div>
+                <div class="player-info">
+                    <small>FORWARD</small>
+                    <h3>Giuliano Simeone</h3>
+                    <p>Argentinian</p>
+                    <span class="player-number">#20</span>
+                </div>
+            </div>
+
+            <div class="player-card" data-position="forward">
+                <div class="player-photo">
+                    <img src="https://img-estaticos.atleticodemadrid.com/system/fotos/19621/destacado_300x300/julian-ficha.png?1787055281="
+                         alt="Julián Alvarez">
+                </div>
+                <div class="player-info">
+                    <small>FORWARD</small>
+                    <h3>Julián Álvarez</h3>
+                    <p>Argentinian</p>
+                    <span class="player-number">#19</span>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults">
+                No players found in this category.
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MANAGER -->
+    <section class="coach-section">
+
+        <div class="coach-photo"></div>
+
+        <div>
+            <small>HEAD COACH</small>
+
+            <h2>Diego Simeone</h2>
+
+            <p>
+                Diego Pablo Simeone leads Atletico Madrid.
+                Known for his competitive approach and strong
+                team organisation, he has played an important
+                role in the club's modern history.
+            </p>
+
+            <p>
+                His leadership has helped shape the identity
+                and playing style of the team.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote">
+        <h2>One Team. One Family. One Atleti.</h2>
+
+        <p>
+            Every player brings something different to the team.
+            Together, they represent the badge, the supporters
+            and the spirit of Atletico Madrid.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h3>ATLETICO MADRID</h3>
+
+                <p>
+                    A football club with a proud history,
+                    passionate supporters and a team that
+                    always fights together.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="matches.html">Matches</a>
+                <a href="team.html">Our Team</a>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+
+                <a href="news.html">Latest News</a>
+                <a href="shop.html">Club Shop</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 Atletico Madrid Fan Website. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function filterPlayers(position, button) {
+
+            const players = document.querySelectorAll(".player-card");
+            const buttons = document.querySelectorAll(".filters button");
+
+            let visibleCount = 0;
+
+            buttons.forEach(function(btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            players.forEach(function(player) {
+
+                if (
+                    position === "all" ||
+                    player.dataset.position === position
+                ) {
+                    player.style.display = "block";
+                    visibleCount++;
+                } else {
+                    player.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        console.log("Atletico Madrid Team Page Loaded!");
+
+    </script>
+
+</body>
+</html>

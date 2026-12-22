@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atleticos FC - Official Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        header {
+            min-height: 85px;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 10px #00000012;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #ed542b;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo h2 {
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .logo small {
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ed542b;
+        }
+
+        .cart-button {
+            background: #ed542b;
+            color: white;
+            padding: 13px 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 430px;
+            background:
+                linear-gradient(90deg, #101318e8, #10131855),
+                url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1800")
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 60px 9%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .orange {
+            color: #ed542b;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 80px);
+            line-height: 1;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            color: #ddd;
+            line-height: 1.8;
+            max-width: 450px;
+        }
+
+        /* PRODUCTS */
+
+        .shop {
+            padding: 80px 8%;
+            background: #f6f6f6;
+        }
+
+        .heading {
+            margin-bottom: 40px;
+        }
+
+        .heading span {
+            color: #ed542b;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .heading h2 {
+            font-size: 34px;
+            margin-top: 10px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 23px;
+        }
+
+        .product {
+            background: white;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #00000015;
+        }
+
+        .product img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info span {
+            color: #ed542b;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            margin: 12px 0;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            color: #ed542b;
+            margin-bottom: 18px;
+        }
+
+        .product button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #171b20;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .product button:hover {
+            background: #ed542b;
+        }
+
+        /* CART */
+
+        .cart-section {
+            padding: 75px 8%;
+            background: #171b20;
+            color: white;
+        }
+
+        .cart-section h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid #393d42;
+        }
+
+        .cart-item p {
+            color: #aaa;
+            margin-top: 7px;
+            font-size: 13px;
+        }
+
+        .remove {
+            background: #ed542b;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+        }
+
+        .cart-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .cart-bottom h3 {
+            color: #ed542b;
+            font-size: 25px;
+        }
+
+        .clear {
+            background: white;
+            color: #171b20;
+            padding: 13px 20px;
+            border: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #aaa;
+        }
+
+        footer {
+            background: #101318;
+            color: white;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        footer p {
+            color: #999;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 950px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .shop {
+                padding: 55px 5%;
+            }
+
+            .cart-section {
+                padding: 55px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">A</div>
+        <div>
+            <h2>ATLETICOS</h2>
+            <small>FOOTBALL CLUB</small>
+        </div>
+    </div>
+
+         <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+           
+            <a href="news.html">News</a>
+            <a href="team.html">Team</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    <a href="#cart" class="cart-button">
+        CART (<span id="cartCount">0</span>)
+    </a>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="orange">ATLETICOS FC OFFICIAL STORE</div>
+
+        <h1>REPRESENT<br>YOUR CLUB.</h1>
+
+        <p>
+            Get your favourite football gear, training
+            equipment and club merchandise.
+            Show your passion wherever you go.
+        </p>
+    </div>
+</section>
+
+<!-- STORE -->
+
+<section class="shop">
+
+    <div class="heading">
+        <span>SHOP ONLINE</span>
+        <h2>OUR PRODUCTS</h2>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://cbu01.alicdn.com/img/ibank/O1CN01XTdyVU1LmgaVPWNdg_%21%212219902481342-0-cib.jpg"
+                 alt="Football jersey displayed on mannequin">
+
+            <div class="product-info">
+                <span>JERSEYS</span>
+                <h3>Club Home Jersey</h3>
+                <p class="price">$45.00</p>
+                <button onclick="addToCart('Club Home Jersey',45)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://www.footballshirtculture.com/images/stories/mizuno-morelia-neo-ii-md-gold-black/mizuno_morelia_neo_ii_md_gold_black_a.jpg"
+                 alt="Mizuno football boots">
+
+            <div class="product-info">
+                <span>FOOTBALL BOOTS</span>
+                <h3>Football Boots</h3>
+                <p class="price">$75.00</p>
+                <button onclick="addToCart('Football Boots',75)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://www.intersport.pl/media/front_thumbnails/500x/d/r/dres-pilkarski-meski-nike-fc-barcelona-strike-fz1404-340126kw.jpg"
+                 alt="Football training tracksuit">
+
+            <div class="product-info">
+                <span>TRAINING WEAR</span>
+                <h3>Training Tracksuit</h3>
+                <p class="price">$60.00</p>
+                <button onclick="addToCart('Training Tracksuit',60)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://www.gettyimages.com/"
+                 alt="Football">
+
+            <div class="product-info">
+                <span>ACCESSORIES</span>
+                <h3>Official Club Football</h3>
+                <p class="price">$30.00</p>
+                <button onclick="addToCart('Official Club Football',30)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://static.futbolfactory.es/products/197726_1.jpg"
+                 alt="Football training suit">
+
+            <div class="product-info">
+                <span>TRAINING WEAR</span>
+                <h3>Training Outfit</h3>
+                <p class="price">$55.00</p>
+                <button onclick="addToCart('Training Outfit',55)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://tsbootsuk.com/cdn/shop/files/B9EC9481-BE24-4F56-8429-CFD2C45DFD4A_1500x.jpg?v=1773530113"
+                 alt="White and orange football boots">
+
+            <div class="product-info">
+                <span>FOOTBALL GEAR</span>
+                <h3>Premium Football Boots</h3>
+                <p class="price">$85.00</p>
+                <button onclick="addToCart('Premium Football Boots',85)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"
+                 alt="Sports shirt">
+
+            <div class="product-info">
+                <span>CASUAL WEAR</span>
+                <h3>Club Casual Shirt</h3>
+                <p class="price">$25.00</p>
+                <button onclick="addToCart('Club Casual Shirt',25)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800"
+                 alt="Football training">
+
+            <div class="product-info">
+                <span>FOOTBALL GEAR</span>
+                <h3>Training Collection</h3>
+                <p class="price">$40.00</p>
+                <button onclick="addToCart('Training Collection',40)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CART -->
+
+<section class="cart-section" id="cart">
+
+    <h2>YOUR SHOPPING CART</h2>
+
+    <div id="cartItems">
+        <p class="empty">Your shopping cart is empty.</p>
+    </div>
+
+    <div class="cart-bottom">
+
+        <div>
+            <p>TOTAL PRICE</p>
+            <h3>$<span id="cartTotal">0.00</span></h3>
+        </div>
+
+        <button class="clear" onclick="clearCart()">
+            CLEAR CART
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>ATLETICOS FOOTBALL CLUB</h2>
+    <p>One Club. One Family. One Dream.</p>
+    <p>© 2026 Atleticos FC. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+    let cart = [];
+
+    function addToCart(name, price) {
+
+        let item = cart.find(product => product.name === name);
+
+        if (item) {
+            item.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        updateCart();
+
+        alert(name + " added to cart!");
+    }
+
+    function updateCart() {
+
+        let cartItems = document.getElementById("cartItems");
+
+        let count = 0;
+        let total = 0;
+
+        cartItems.innerHTML = "";
+
+        if (cart.length === 0) {
+            cartItems.innerHTML =
+                '<p class="empty">Your shopping cart is empty.</p>';
+        }
+
+        cart.forEach((item, index) => {
+
+            count += item.quantity;
+            total += item.price * item.quantity;
+
+            cartItems.innerHTML += `
+                <div class="cart-item">
+
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p>$${item.price.toFixed(2)} × ${item.quantity}</p>
+                    </div>
+
+                    <strong>
+                        $${(item.price * item.quantity).toFixed(2)}
+                    </strong>
+
+                    <button class="remove"
+                        onclick="removeItem(${index})">
+                        REMOVE
+                    </button>
+
+                </div>
+            `;
+        });
+
+        document.getElementById("cartCount").textContent = count;
+
+        document.getElementById("cartTotal").textContent =
+            total.toFixed(2);
+    }
+
+    function removeItem(index) {
+
+        if (cart[index].quantity > 1) {
+            cart[index].quantity--;
+        } else {
+            cart.splice(index, 1);
+        }
+
+        updateCart();
+    }
+
+    function clearCart() {
+        cart = [];
+        updateCart();
+    }
+
+</script>
+
+</body>
+</html>

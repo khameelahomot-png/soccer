@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Atletico Madrid</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #fff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #c8102e;
+        }
+
+        .logo span {
+            color: #172b55;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222;
+            margin-left: 22px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #c8102e;
+        }
+
+        .hero {
+            min-height: 470px;
+            background:
+                linear-gradient(rgba(5,15,35,0.65), rgba(5,15,35,0.75)),
+                url("https://images.unsplash.com/photo-1522778119026-d647f0596c20")
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero small {
+            color: #ff5268;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 650px;
+            color: #eee;
+        }
+
+        .section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title small {
+            color: #c8102e;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #172b55;
+            margin-top: 8px;
+        }
+
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .story img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .story h2 {
+            color: #172b55;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .story p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .dark-section {
+            background: #101c35;
+            color: white;
+        }
+
+        .dark-section .section-title h2 {
+            color: white;
+        }
+
+        .dark-section .section-title p {
+            color: #ccc;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .history-card {
+            background: #fff;
+            color: #333;
+            padding: 28px;
+            border-radius: 8px;
+            border-top: 4px solid #c8102e;
+        }
+
+        .history-card h3 {
+            color: #172b55;
+            margin-bottom: 12px;
+        }
+
+        .history-card p {
+            color: #666;
+        }
+
+        .stadium {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .stadium img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .stadium h2 {
+            color: #172b55;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .values {
+            background: #eee;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .value-card .number {
+            font-size: 35px;
+            color: #c8102e;
+            font-weight: bold;
+        }
+
+        .value-card h3 {
+            color: #172b55;
+            margin: 10px 0;
+        }
+
+        .quote {
+            background: #c8102e;
+            color: white;
+            text-align: center;
+            padding: 65px 10%;
+        }
+
+        .quote h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .quote p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        .final-section {
+            text-align: center;
+            padding: 75px 8%;
+            background: white;
+        }
+
+        .final-section h2 {
+            color: #172b55;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .final-section p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c8102e;
+            color: white;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #172b55;
+        }
+
+        footer {
+            background: #101c35;
+            color: white;
+            padding: 45px 8% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 30px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        footer a:hover {
+            color: #ff5268;
+        }
+
+        .copyright {
+            border-top: 1px solid #34415b;
+            padding-top: 18px;
+            text-align: center;
+            color: #aaa;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 10px 0 0;
+                display: inline-block;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .story,
+            .stadium {
+                grid-template-columns: 1fr;
+            }
+
+            .history-grid,
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">ATLETICO <span>MADRID</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+         
+            <a href="news.html">News</a>
+            <a href="team.html">Team</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <small>WELCOME TO ATLETICO MADRID</small>
+            <h1>More Than A Football Club</h1>
+            <p>
+                Discover the history, passion and identity of Atletico Madrid.
+                A club built on determination, teamwork and the support of
+                millions of football fans around the world.
+            </p>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section">
+        <div class="story">
+            <div>
+                <h2>A Club With A Special Identity</h2>
+
+                <p>
+                    Atletico Madrid is one of the most recognised football
+                    clubs in Spain. Founded in 1903, the club has developed
+                    a strong identity based on hard work, ambition and
+                    commitment.
+                </p>
+
+                <p>
+                    Known by many supporters as Los Colchoneros, Atletico
+                    has built a reputation for its competitive spirit and
+                    determination. The famous red and white stripes are
+                    recognised by football supporters across the world.
+                </p>
+
+                <p>
+                    Over the years, the club has experienced memorable
+                    victories, difficult moments and important changes.
+                    Through every stage, its supporters have continued to
+                    stand behind the team.
+                </p>
+            </div>
+
+            <img
+                src="https://images.unsplash.com/photo-1522778119026-d647f0596c20"
+                alt="Football stadium"
+            >
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="section dark-section">
+        <div class="section-title">
+            <small>OUR JOURNEY</small>
+            <h2>The History Of Atletico Madrid</h2>
+            <p>A look at the club's journey through different generations.</p>
+        </div>
+
+        <div class="history-grid">
+
+            <div class="history-card">
+                <h3>1903 – The Beginning</h3>
+                <p>
+                    Atletico Madrid was founded in 1903 by a group of
+                    Basque students living in Madrid. What started as
+                    a small football club gradually grew into a major
+                    name in Spanish football.
+                </p>
+            </div>
+
+            <div class="history-card">
+                <h3>Growing Success</h3>
+                <p>
+                    As the years passed, Atletico developed into a
+                    competitive team. The club earned important domestic
+                    honours and became a regular competitor in major
+                    Spanish football competitions.
+                </p>
+            </div>
+
+            <div class="history-card">
+                <h3>A Global Club</h3>
+                <p>
+                    Atletico's success in European competitions helped
+                    introduce the club to even more supporters around
+                    the world. Its name became recognised far beyond
+                    Spain.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STADIUM -->
+    <section class="section">
+        <div class="stadium">
+
+            <img
+                src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2"
+                alt="Football stadium"
+            >
+
+            <div>
+                <h2>Our Home: Riyadh Air Metropolitano</h2>
+
+                <p>
+                    The Riyadh Air Metropolitano is the home stadium of
+                    Atletico Madrid. Located in Madrid, Spain, it is one
+                    of the important places in the club's identity.
+                </p>
+
+                <p>
+                    On matchdays, supporters gather to cheer for their
+                    team and create an exciting atmosphere. The stadium
+                    hosts important league matches and other football
+                    events.
+                </p>
+
+                <p>
+                    For Atletico fans, the stadium is more than just a
+                    place to watch football. It is a meeting place for
+                    people who share the same passion for the club.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLUB VALUES -->
+    <section class="section values">
+        <div class="section-title">
+            <small>WHAT WE STAND FOR</small>
+            <h2>The Values Of Our Club</h2>
+        </div>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <div class="number">01</div>
+                <h3>Passion</h3>
+                <p>
+                    Football is at the heart of Atletico Madrid.
+                    The passion of the players and supporters
+                    makes the club special.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="number">02</div>
+                <h3>Teamwork</h3>
+                <p>
+                    Success comes through working together.
+                    Every player has a role to play in helping
+                    the team achieve its goals.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="number">03</div>
+                <h3>Determination</h3>
+                <p>
+                    The club is known for its fighting spirit.
+                    Atletico continues to compete with ambition
+                    and determination.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FANS -->
+    <section class="section">
+        <div class="story">
+
+            <div>
+                <h2>Our Supporters Make The Difference</h2>
+
+                <p>
+                    Football clubs are built by more than just players.
+                    Supporters are an important part of what makes a
+                    club special, and Atletico Madrid has a passionate
+                    fan community.
+                </p>
+
+                <p>
+                    From Madrid to different parts of the world,
+                    Atletico supporters follow the team's matches,
+                    celebrate its victories and continue supporting
+                    the club through difficult moments.
+                </p>
+
+                <p>
+                    The connection between the team and its supporters
+                    is an important part of Atletico Madrid's identity.
+                </p>
+            </div>
+
+            <img
+                src="https://images.unsplash.com/photo-1522778119026-d647f0596c20"
+                alt="Football fans and stadium"
+            >
+
+        </div>
+    </section>
+
+    <!-- CLUB MESSAGE -->
+    <section class="quote">
+        <h2>Never Stop Believing</h2>
+        <p>
+            Atletico Madrid represents passion, commitment and the
+            determination to keep moving forward. Every match is another
+            opportunity to work together, compete and make history.
+        </p>
+    </section>
+
+    <!-- FINAL SECTION -->
+    <section class="final-section">
+        <h2>Be Part Of The Journey</h2>
+
+        <p>
+            Explore the latest matches, discover the players, read
+            club news and follow everything happening at Atletico Madrid.
+            The journey continues with every new season.
+        </p>
+
+        <a href="index.html" class="btn">Back To Home</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+
+            <div>
+                <h3>ATLETICO MADRID</h3>
+                <p>
+                    A football club with a proud history, passionate
+                    supporters and a strong identity.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="matches.html">Matches</a>
+                <a href="team.html">Our Team</a>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="news.html">Latest News</a>
+                <a href="shop.html">Club Shop</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 Atletico Madrid Fan Website. All Rights Reserved.</p>
+        </div>
+    </footer>
+<script>
+
+// MOBILE MENU
+const menuButton = document.getElementById("menu-btn");
+const navigation = document.getElementById("navigation");
+
+if (menuButton && navigation) {
+    menuButton.addEventListener("click", function () {
+        navigation.classList.toggle("active");
+    });
+}
+
+// CLOSE MENU WHEN A LINK IS CLICKED
+const navLinks = document.querySelectorAll("#navigation a");
+
+navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+        navigation.classList.remove("active");
+    });
+});
+
+// SCROLL TO TOP BUTTON
+const topButton = document.getElementById("topButton");
+
+if (topButton) {
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+            topButton.style.display = "block";
+        } else {
+            topButton.style.display = "none";
+        }
+    });
+
+    topButton.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
+
+// WELCOME MESSAGE
+console.log("Welcome to Atletico Madrid!");
+
+</script>
+</body>
+</html>

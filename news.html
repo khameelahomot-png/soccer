@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News | Atlético de Madrid</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        /* HEADER */
+        header {
+            background: #171b20;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: #ed542b;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ed542b;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(120deg, #171b20, #343b43);
+            color: white;
+            padding: 75px 7%;
+        }
+
+        .hero small {
+            color: #ed542b;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: #ccc;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* NEWS SECTION */
+        .news-section {
+            padding: 55px 7%;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 28px;
+        }
+
+        .section-heading h2 span {
+            color: #ed542b;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filters button {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 10px 18px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .filters button:hover,
+        .filters button.active {
+            background: #ed542b;
+            color: white;
+            border-color: #ed542b;
+        }
+
+        /* NEWS GRID */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-image {
+            height: 190px;
+            background: linear-gradient(135deg, #171b20, #ed542b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .news-content {
+            padding: 22px;
+        }
+
+        .category {
+            color: #ed542b;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .news-content h3 {
+            font-size: 19px;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+
+        .news-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .date {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #ed542b;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .no-news {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        /* OFFICIAL NEWS */
+        .official-news {
+            background: #171b20;
+            color: white;
+            padding: 45px 7%;
+            text-align: center;
+        }
+
+        .official-news h2 {
+            margin-bottom: 12px;
+        }
+
+        .official-news p {
+            color: #ccc;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .official-news a {
+            display: inline-block;
+            background: #ed542b;
+            color: white;
+            text-decoration: none;
+            padding: 13px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .official-news a:hover {
+            background: #cf3d19;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #101317;
+            color: #aaa;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 14px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-section {
+                padding: 40px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">ATLETICOS <span>FC</span></div>
+
+       <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+          
+            <a href="news.html">News</a>
+            <a href="team.html" class="active">Team</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <small>THE LATEST FROM MADRID</small>
+        <h1>Club News</h1>
+        <p>
+            Get the latest updates, match reports, player news and stories
+            surrounding Atlético de Madrid.
+        </p>
+    </section>
+
+    <!-- NEWS -->
+    <section class="news-section">
+
+        <div class="section-heading">
+            <h2>Latest <span>Stories</span></h2>
+            <p>Updated: December 17, 2026</p>
+        </div>
+
+        <!-- FILTER BUTTONS -->
+        <div class="filters">
+            <button class="active" onclick="filterNews('all', this)">All News</button>
+            <button onclick="filterNews('team', this)">Team News</button>
+            <button onclick="filterNews('matches', this)">Match Reports</button>
+            <button onclick="filterNews('transfers', this)">Transfer Talk</button>
+        </div>
+
+        <div class="news-grid">
+
+            <!-- NEWS 1 -->
+            <article class="news-card" data-category="matches">
+                <div class="news-image">ATM</div>
+
+                <div class="news-content">
+                    <span class="category">Match Report</span>
+
+                    <h3>Atlético progress in the Copa del Rey after Arosa victory</h3>
+
+                    <div class="date">December 17, 2026</div>
+
+                    <p>
+                        Atlético moved through to the next round of the Copa del Rey
+                        after a convincing win against Arosa SC. Arnau was the
+                        standout performer, scoring four goals in the match.
+                    </p>
+
+                    <a class="read-more"
+                       href="https://as.com/futbol/copa_del_rey/arnau-pone-en-un-brete-a-simeone-f202612-n/"
+                       target="_blank">
+                        Read Full Story →
+                    </a>
+                </div>
+            </article>
+
+            <!-- NEWS 2 -->
+            <article class="news-card" data-category="transfers">
+                <div class="news-image">ATM</div>
+
+                <div class="news-content">
+                    <span class="category">Transfer Talk</span>
+
+                    <h3>Alexander Sørloth linked with a possible January move</h3>
+
+                    <div class="date">December 13, 2026</div>
+
+                    <p>
+                        Reports from Spain say Atlético could consider offers
+                        for the Norwegian striker in January. No departure has
+                        been officially confirmed by the club.
+                    </p>
+
+                    <a class="read-more"
+                       href="https://cadenaser.com/nacional/2026/12/13/el-atletico-rechazo-una-oferta-de-unos-40m-por-sorloth-en-verano-pero-no-descarta-su-venta-en-enero-cadena-ser/"
+                       target="_blank">
+                        Read Full Story →
+                    </a>
+                </div>
+            </article>
+
+            <!-- NEWS 3 -->
+            <article class="news-card" data-category="team">
+                <div class="news-image">ATM</div>
+
+                <div class="news-content">
+                    <span class="category">Club News</span>
+
+                    <h3>Enrique Cerezo speaks about Diego Simeone's future</h3>
+
+                    <div class="date">December 14, 2026</div>
+
+                    <p>
+                        Atlético president Enrique Cerezo expressed confidence
+                        in Simeone and said there was no rush to discuss the
+                        manager's contract renewal.
+                    </p>
+
+                    <a class="read-more"
+                       href="https://cadenaser.com/nacional/2026/12/14/cerezo-disipa-rumores-sobre-la-renovacion-del-cholo-no-nos-corre-prisa-ni-a-el-tampoco-es-algo-que-se-soluciona-en-24-horas-cadena-ser/"
+                       target="_blank">
+                        Read Full Story →
+                    </a>
+                </div>
+            </article>
+
+            <!-- NEWS 4 -->
+            <article class="news-card" data-category="matches">
+                <div class="news-image">ATM</div>
+
+                <div class="news-content">
+                    <span class="category">LaLiga</span>
+
+                    <h3>Atlético held to a 2-2 draw against Valencia</h3>
+
+                    <div class="date">December 13, 2026</div>
+
+                    <p>
+                        Atlético shared the points with Valencia after a
+                        2-2 draw. The result continued a difficult run of
+                        league matches for Simeone's side.
+                    </p>
+
+                    <a class="read-more"
+                       href="https://www.reuters.com/sports/soccer/real-hit-five-past-osasuna-atletico-stumble-again-2026-12-13/"
+                       target="_blank">
+                        Read Full Story →
+                    </a>
+                </div>
+            </article>
+
+            <!-- NEWS 5 -->
+            <article class="news-card" data-category="team">
+                <div class="news-image">ATM</div>
+
+                <div class="news-content">
+                    <span class="category">Injury Update</span>
+
+                    <h3>Álex Baena suffers a muscle injury</h3>
+
+                    <div class="date">December 11, 2026</div>
+
+                    <p>
+                        Atlético confirmed that midfielder Álex Baena has
+                        suffered a muscle injury in his left thigh after
+                        experiencing discomfort during the Champions League
+                        match.
+                    </p>
+
+                    <a class="read-more"
+                       href="https://en.atleticodemadrid.com/noticias-primer-equipo"
+                       target="_blank">
+                        Read Club Update →
+                    </a>
+                </div>
+            </article>
+
+            <!-- NEWS 6 -->
+            <article class="news-card" data-category="team">
+                <div class="news-image">ATM</div>
+
+                <div class="news-content">
+                    <span class="category">Player Update</span>
+
+                    <h3>Julián Alvarez misses training due to a foot injury</h3>
+
+                    <div class="date">December 12, 2026</div>
+
+                    <p>
+                        The club reported that Julián Alvarez was unable to
+                        train with the group because of discomfort following
+                        a knock to his foot.
+                    </p>
+
+                    <a class="read-more"
+                       href="https://www.atleticodemadrid.com/noticias-primer-equipo"
+                       target="_blank">
+                        Read Club Update →
+                    </a>
+                </div>
+            </article>
+
+            <div class="no-news" id="noNews">
+                No stories found in this category.
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OFFICIAL NEWS -->
+    <section class="official-news">
+        <h2>More From Atlético de Madrid</h2>
+
+        <p>
+            Visit the official club website for verified announcements,
+            interviews, training updates and more.
+        </p>
+
+        <a href="https://en.atleticodemadrid.com/noticias-primer-equipo"
+           target="_blank">
+            Visit Official News
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Atleticos Football Club. All Rights Reserved.</p>
+        <p>Independent fan website. Not affiliated with Atlético de Madrid.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function filterNews(category, button) {
+
+            const cards = document.querySelectorAll(".news-card");
+            const buttons = document.querySelectorAll(".filters button");
+            const noNews = document.getElementById("noNews");
+
+            let visibleCount = 0;
+
+            buttons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            cards.forEach(card => {
+
+                if (
+                    category === "all" ||
+                    card.dataset.category === category
+                ) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            noNews.style.display = visibleCount === 0 ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>

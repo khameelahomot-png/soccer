@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        *
+        {
+            margin:0; padding: 0; box-sizing:border-box;
+        }
+        body
+        {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background:  #f4f4f4;
+        }
+        .nile
+        {
+            list-style: none;
+            background: #2c3e50;
+            display: flex;
+        }
+        .nile li
+        {
+            position: relative;
+        }
+        .nile a
+        {
+            display: block;
+            padding: 14px 20px;
+            color: #fff;
+            text-decoration: none;
+        }
+        .nile a:hover
+        {
+            background: #34495e;
+        }
+        .nile li ul{
+            list-style: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 180px;
+            background:#34495e;
+            display: none;
+        }
+    .nile li ul li a{
+        padding: 12px 20px;
+    }
+    .nile li ul li a:hover
+    {
+        background: greenyellow;
+
+    }
+    .nile li:hover > ul
+    {
+        display:block;
+    }
+
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<ul class="nile">
+    <li><a href="#">Home</a></li>
+    <li>
+        <a href="#">Product</a>
+        <ul>
+                <li><a href="#">Phone</a></li>
+                <li><a href="#">wears</a></li>
+                <li><a href="#">Laptops</a></li>
+                <li><a href="#">Chargers</a></li>
+        </ul>
+</li>
+
+<li>
+        <a href="#">Services</a>
+        <ul>
+                <li><a href="#">Web design</a></li>
+                <li><a href="#">E-learning</a></li>
+                <li><a href="#">Home Cleaning</a></li>
+                <li><a href="#">Hair dressing</a></li>
+        </ul>
+</li>
+<li>
+        <a href="#">Countries</a>
+        <ul>
+                <li><a href="#">Ghana</a></li>
+                <li><a href="#">Nigeria</a></li>
+                <li><a href="#">Togo</a></li>
+                <li><a href="#">Egypt</a></li>
+        </ul>
+</li>
+</ul>
+
+
+<img src="https://atleticos.like-themes.com/wp-content/uploads/2024/02/news_01.jpg" alt="">
+</body>
+</html>
